@@ -1,0 +1,4 @@
+Baseline LCDM      | MLE_chi2= 32688.313 | dchi2= +0.000 | H0=67.43, ns=0.9678
+CREST Locked       | MLE_chi2= 32684.688 | dchi2= -3.625 | k_c=0.5301, H0=67.72, ns=0.9709
+CREST Free         | MLE_chi2= 32682.766 | dchi2= -5.547 | k_c=0.2746, xi_reg=-0.1346, H0=67.60, ns=0.9602
+CREST + Alens Free | MLE_chi2= 32661.721 | dchi2=-26.592 | Alens=1.055, k_c=0.2752, xi_reg=-0.1346, H0=67.62, ns=0.9602

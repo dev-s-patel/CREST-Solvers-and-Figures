@@ -1,0 +1,693 @@
+theory:
+  crest_lcdm_theory.crest_lcdm_theory:
+    speed: 0.3
+    stop_at_error: false
+    extra_args:
+      lens_potential_accuracy: 1
+    ignore_obsolete: false
+    external_primordial_pk: false
+    use_non_linear_ratio: false
+likelihood:
+  planck_2018_lowl.TT:
+    lmin: 2
+    lmax: 29
+    type: CMB
+    aliases:
+    - lowT
+    speed: -1
+    stop_at_error: false
+    version: null
+    input_params:
+    - A_planck
+    output_params: []
+  planck_2020_lollipop.lowlE:
+    data_folder: planck_2020/lollipop
+    cl_file: cl_lolEB_NPIPE.dat
+    fiducial_file: fiducial_lolEB_planck2018_tensor_lensedCls.dat
+    cl_cov_file: clcov_lolEB_NPIPE.fits
+    hartlap_factor: false
+    marginalised_over_covariance: true
+    Nsim: 400
+    lmin: 2
+    lmax: 30
+    type: []
+    speed: -1
+    stop_at_error: false
+    version: null
+    input_params:
+    - A_planck
+    output_params: []
+  planck_2020_hillipop.TTTEEE:
+    data_folder: planck_2020/hillipop
+    multipoles_range_file: data/binning_v4.2.fits
+    xspectra_basename: data/dl_PR4_v4.2
+    covariance_matrix_file: data/invfll_PR4_v4.2_TTTEEE.fits
+    foregrounds:
+      TT:
+        dust_model: foregrounds/DUST_Planck_PR4_model_v4.2
+        tsz: foregrounds/SZ_Planck_PR4_model.txt
+        ksz: foregrounds/kSZ_Planck_PR4_model.txt
+        cib: foregrounds/CIB_Planck_PR4_model.txt
+        szxcib: foregrounds/SZxCIB_Planck_PR4_model.txt
+        ps_radio: null
+        ps_dusty: null
+      EE:
+        dust_model: foregrounds/DUST_Planck_PR4_model_v4.2
+      TE:
+        dust_model: foregrounds/DUST_Planck_PR4_model_v4.2
+      ET:
+        dust_model: foregrounds/DUST_Planck_PR4_model_v4.2
+    type: []
+    speed: -1
+    stop_at_error: false
+    version: null
+    lrange:
+      TT:
+      - 30
+      - 1000
+      TE:
+      - 30
+      - 1000
+      EE:
+      - 30
+      - 1000
+    input_params:
+    - A_planck
+    - cal100A
+    - cal100B
+    - cal143A
+    - cal143B
+    - cal217A
+    - cal217B
+    - pe100A
+    - pe100B
+    - pe143A
+    - pe143B
+    - pe217A
+    - pe217B
+    - Aradio
+    - beta_radio
+    - Adusty
+    - beta_dusty
+    - AdustT
+    - beta_dustT
+    - AsyncT
+    - Acib
+    - beta_cib
+    - Atsz
+    - Aksz
+    - xi
+    - AdustP
+    - beta_dustP
+    - AsyncP
+    output_params: []
+  act_dr6:
+    data_set_file: candl_data.ACT_DR6_TTTEEE
+    variant: null
+    clear_internal_priors: true
+    clear_specific_priors: []
+    lensing: false
+    add_logdet: false
+    feedback: true
+    data_selection: true
+    wrapper: null
+    additional_args: null
+    type: []
+    speed: -1
+    stop_at_error: false
+    version: null
+    class: candl.interface.CandlCobayaLikelihood
+    input_params:
+    - tau
+    - A_act
+    - P_act
+    output_params: []
+  spt3g_2018:
+    data_set_file: candl_data.SPT3G_2018_TTTEEE
+    variant: null
+    clear_internal_priors: true
+    clear_specific_priors: []
+    lensing: false
+    add_logdet: false
+    feedback: true
+    data_selection: true
+    wrapper: null
+    additional_args: null
+    type: []
+    speed: -1
+    stop_at_error: false
+    version: null
+    class: candl.interface.CandlCobayaLikelihood
+    input_params:
+    - tau
+    - EE_Poisson_90x90
+    - EE_Poisson_90x150
+    - EE_Poisson_90x220
+    - EE_Poisson_150x150
+    - EE_Poisson_150x220
+    - EE_Poisson_220x220
+    - TT_Poisson_90x90
+    - TT_Poisson_90x150
+    - TT_Poisson_90x220
+    - TT_Poisson_150x150
+    - TT_Poisson_150x220
+    - TT_Poisson_220x220
+    - TT_CIBClustering_Amp
+    - TT_CIBClustering_Beta
+    - EE_PolGalDust_Amp
+    - EE_PolGalDust_Alpha
+    - EE_PolGalDust_Beta
+    - TE_PolGalDust_Amp
+    - TE_PolGalDust_Alpha
+    - TE_PolGalDust_Beta
+    - TT_GalCirrus_Amp
+    - TT_GalCirrus_Alpha
+    - TT_GalCirrus_Beta
+    - TT_tSZ_Amp
+    - TT_kSZ_Amp
+    - Kappa
+    - TT_tSZ_CIB_Corr_Amp
+    - Tcal90
+    - Tcal150
+    - Tcal220
+    - Ecal90
+    - Ecal150
+    - Ecal220
+    output_params: []
+params:
+  ombh2:
+    prior:
+      min: 0.019
+      max: 0.025
+    ref: 0.02237
+    proposal: 0.00015
+    latex: \Omega_b h^2
+    renames:
+    - omegabh2
+  omch2:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref: 0.12
+    proposal: 0.0012
+    latex: \Omega_c h^2
+    renames:
+    - omegach2
+  H0:
+    prior:
+      min: 60
+      max: 80
+    ref: 67.36
+    proposal: 0.5
+    latex: H_0
+  tau:
+    prior:
+      min: 0.03
+      max: 0.09
+    ref: 0.0544
+    proposal: 0.004
+    latex: \tau_{\mathrm{reio}}
+  As:
+    prior:
+      min: 1.5e-09
+      max: 2.7e-09
+    ref: 2.1e-09
+    proposal: 3.0e-11
+    latex: A_s
+  ns:
+    prior:
+      min: 0.92
+      max: 1.02
+    ref: 0.9649
+    proposal: 0.004
+    latex: n_s
+  Alens:
+    prior:
+      min: 0.5
+      max: 1.5
+    ref: 1.0
+    proposal: 0.02
+    latex: A_{\mathrm{lens}}
+  A_act:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.01
+    ref: 1.0
+    proposal: 0.005
+  EE_Poisson_90x90:
+    prior:
+      dist: norm
+      loc: 0.040469
+      scale: 0.01
+    ref: 0.040469
+    proposal: 0.005
+  EE_Poisson_90x150:
+    prior:
+      dist: norm
+      loc: 0.018048
+      scale: 0.01
+    ref: 0.018048
+    proposal: 0.005
+  EE_Poisson_90x220:
+    prior:
+      dist: norm
+      loc: 0.015719
+      scale: 0.01
+    ref: 0.015719
+    proposal: 0.005
+  EE_Poisson_150x150:
+    prior:
+      dist: norm
+      loc: 0.011495
+      scale: 0.01
+    ref: 0.011495
+    proposal: 0.005
+  EE_Poisson_150x220:
+    prior:
+      dist: norm
+      loc: 0.018962
+      scale: 0.01
+    ref: 0.018962
+    proposal: 0.005
+  EE_Poisson_220x220:
+    prior:
+      dist: norm
+      loc: 0.047557
+      scale: 0.01
+    ref: 0.047557
+    proposal: 0.005
+  TT_Poisson_90x90:
+    prior:
+      dist: norm
+      loc: 51.3204
+      scale: 0.01
+    ref: 51.3204
+    proposal: 0.005
+  TT_Poisson_90x150:
+    prior:
+      dist: norm
+      loc: 22.4417
+      scale: 0.01
+    ref: 22.4417
+    proposal: 0.005
+  TT_Poisson_90x220:
+    prior:
+      dist: norm
+      loc: 20.7004
+      scale: 0.01
+    ref: 20.7004
+    proposal: 0.005
+  TT_Poisson_150x150:
+    prior:
+      dist: norm
+      loc: 15.3455
+      scale: 0.01
+    ref: 15.3455
+    proposal: 0.005
+  TT_Poisson_150x220:
+    prior:
+      dist: norm
+      loc: 28.3573
+      scale: 0.01
+    ref: 28.3573
+    proposal: 0.005
+  TT_Poisson_220x220:
+    prior:
+      dist: norm
+      loc: 75.9719
+      scale: 0.01
+    ref: 75.9719
+    proposal: 0.005
+  TT_CIBClustering_Amp:
+    prior:
+      dist: norm
+      loc: 3.2263
+      scale: 0.01
+    ref: 3.2263
+    proposal: 0.005
+  TT_CIBClustering_Beta:
+    prior:
+      dist: norm
+      loc: 2.2642
+      scale: 0.01
+    ref: 2.2642
+    proposal: 0.005
+  EE_PolGalDust_Amp:
+    prior:
+      dist: norm
+      loc: 0.05
+      scale: 0.01
+    ref: 0.05
+    proposal: 0.005
+  EE_PolGalDust_Alpha:
+    prior:
+      dist: norm
+      loc: -2.42
+      scale: 0.01
+    ref: -2.42
+    proposal: 0.005
+  EE_PolGalDust_Beta:
+    prior:
+      dist: norm
+      loc: 1.51
+      scale: 0.01
+    ref: 1.51
+    proposal: 0.005
+  TE_PolGalDust_Amp:
+    prior:
+      dist: norm
+      loc: 0.12
+      scale: 0.01
+    ref: 0.12
+    proposal: 0.005
+  TE_PolGalDust_Alpha:
+    prior:
+      dist: norm
+      loc: -2.42
+      scale: 0.01
+    ref: -2.42
+    proposal: 0.005
+  TE_PolGalDust_Beta:
+    prior:
+      dist: norm
+      loc: 1.51
+      scale: 0.01
+    ref: 1.51
+    proposal: 0.005
+  TT_GalCirrus_Amp:
+    prior:
+      dist: norm
+      loc: 1.88
+      scale: 0.01
+    ref: 1.88
+    proposal: 0.005
+  TT_GalCirrus_Alpha:
+    prior:
+      dist: norm
+      loc: -2.53
+      scale: 0.01
+    ref: -2.53
+    proposal: 0.005
+  TT_GalCirrus_Beta:
+    prior:
+      dist: norm
+      loc: 1.48
+      scale: 0.01
+    ref: 1.48
+    proposal: 0.005
+  TT_tSZ_Amp:
+    prior:
+      dist: norm
+      loc: 3.2279
+      scale: 0.01
+    ref: 3.2279
+    proposal: 0.005
+  TT_kSZ_Amp:
+    prior:
+      dist: norm
+      loc: 3.7287
+      scale: 0.01
+    ref: 3.7287
+    proposal: 0.005
+  Kappa:
+    prior:
+      dist: norm
+      loc: 0.0
+      scale: 0.01
+    ref: 0.0
+    proposal: 0.005
+  TT_tSZ_CIB_Corr_Amp:
+    prior:
+      dist: norm
+      loc: 0.1801
+      scale: 0.01
+    ref: 0.1801
+    proposal: 0.005
+  Tcal90:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.01
+    ref: 1.0
+    proposal: 0.005
+  Tcal150:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.01
+    ref: 1.0
+    proposal: 0.005
+  Tcal220:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.01
+    ref: 1.0
+    proposal: 0.005
+  Ecal90:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.01
+    ref: 1.0
+    proposal: 0.005
+  Ecal150:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.01
+    ref: 1.0
+    proposal: 0.005
+  Ecal220:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.01
+    ref: 1.0
+    proposal: 0.005
+  P_act:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.01
+    ref: 1.0
+    proposal: 0.005
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1
+      scale: 0.0025
+    ref:
+      dist: norm
+      loc: 1
+      scale: 0.002
+    proposal: 0.0005
+    latex: y_\mathrm{cal}
+    renames: calPlanck
+  cal100A:
+    prior:
+      min: 0.9
+      max: 1.1
+    ref: 1.0
+    proposal: 0.005
+    latex: c_\mathrm{100A}
+  cal100B:
+    prior:
+      min: 0.9
+      max: 1.1
+    ref: 1.0
+    proposal: 0.005
+    latex: c_\mathrm{100B}
+  cal143A:
+    value: 1.0
+    latex: c_\mathrm{143A}
+  cal143B:
+    prior:
+      min: 0.9
+      max: 1.1
+    ref: 1.0
+    proposal: 0.005
+    latex: c_\mathrm{143B}
+  cal217A:
+    prior:
+      min: 0.9
+      max: 1.1
+    ref: 1.0
+    proposal: 0.005
+    latex: c_\mathrm{217A}
+  cal217B:
+    prior:
+      min: 0.9
+      max: 1.1
+    ref: 1.0
+    proposal: 0.005
+    latex: c_\mathrm{217B}
+  pe100A:
+    value: 1.0
+    latex: \eta_\mathrm{100A}
+  pe100B:
+    value: 1.0
+    latex: \eta_\mathrm{100B}
+  pe143A:
+    value: 1.0
+    latex: \eta_\mathrm{143A}
+  pe143B:
+    value: 1.0
+    latex: \eta_\mathrm{143B}
+  pe217A:
+    value: 0.975
+    latex: \eta_\mathrm{217A}
+  pe217B:
+    value: 0.975
+    latex: \eta_\mathrm{217B}
+  Aradio:
+    prior:
+      min: 0.0
+      max: 150.0
+    ref: 60.0
+    proposal: 1.0
+    latex: A_\mathrm{radio}^\mathrm{PS}
+  beta_radio:
+    value: -0.8
+    latex: \beta_\mathrm{radio}^\mathrm{PS}
+  Adusty:
+    prior:
+      min: 0.0
+      max: 100.0
+    ref: 6.0
+    proposal: 1.0
+    latex: A_\mathrm{IR}^\mathrm{PS}
+  beta_dusty:
+    value: 'lambda beta_cib: beta_cib'
+    latex: \beta_\mathrm{IR}^\mathrm{PS}
+    derived: true
+  AdustT:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.1
+    ref: 1.0
+    proposal: 0.02
+    latex: A_\mathrm{dustT}
+  beta_dustT:
+    prior:
+      dist: norm
+      loc: 1.51
+      scale: 0.01
+    ref: 1.51
+    proposal: 0.01
+    latex: \beta_\mathrm{dustT}
+  AsyncT:
+    value: 0.0
+    latex: A_\mathrm{syncT}
+  Acib:
+    prior:
+      min: 0.0
+      max: 20.0
+    ref: 4.0
+    proposal: 1
+    latex: A_\mathrm{CIB}
+  beta_cib:
+    prior:
+      dist: norm
+      loc: 1.75
+      scale: 0.06
+    ref: 1.75
+    proposal: 0.05
+    latex: \beta_\mathrm{CIB}
+  Atsz:
+    prior:
+      min: 0.0
+      max: 50.0
+    ref: 3.0
+    proposal: 1
+    latex: A_\mathrm{tSZ}
+  Aksz:
+    prior:
+      min: 0
+      max: 50
+    ref: 1.0
+    proposal: 1
+    latex: A_\mathrm{kSZ}
+  xi:
+    prior:
+      min: -1.0
+      max: 1.0
+    ref: 0.1
+    proposal: 0.1
+    latex: \xi_\mathrm{SZxCIB}
+  AdustP:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.1
+    ref: 1.0
+    proposal: 0.02
+    latex: A_\mathrm{dustP}
+  beta_dustP:
+    prior:
+      dist: norm
+      loc: 1.59
+      scale: 0.02
+    ref: 1.59
+    proposal: 0.01
+    latex: \beta_\mathrm{dustP}
+  AsyncP:
+    value: 0.0
+    latex: A_\mathrm{syncP}
+  chi2__CMB:
+    latex: \chi^2_\mathrm{CMB}
+    derived: true
+  k_c:
+    prior:
+      dist: loguniform
+      a: 0.05
+      b: 2.0
+    ref: 0.35
+    proposal: 0.06
+    latex: k_c
+  xi_reg:
+    prior:
+      min: -0.2
+      max: 0.2
+    ref: 0.01
+    proposal: 0.005
+    latex: \xi_{\mathrm{reg}}
+sampler:
+  mcmc:
+    sampler_type: mcmc
+    supports_periodic_params: true
+    burn_in: 50
+    max_tries: 50000
+    covmat: chains/crest_lcdm_free_spd.covmat
+    covmat_params: null
+    proposal_scale: 2.4
+    output_every: 60s
+    learn_every: 40d
+    temperature: 1
+    learn_proposal: true
+    learn_proposal_Rminus1_max: 15.0
+    learn_proposal_Rminus1_max_early: 30.0
+    learn_proposal_Rminus1_min: 0.0
+    max_samples: .inf
+    Rminus1_stop: 0.03
+    Rminus1_cl_stop: null
+    Rminus1_cl_level: 0.95
+    Rminus1_single_split: 2
+    measure_speeds: true
+    oversample_power: 0.4
+    oversample_thin: true
+    drag: true
+    blocking: null
+    callback_function: null
+    callback_every: null
+    seed: null
+    check_every: null
+    oversample: null
+    drag_limits: null
+    fallback_covmat_scale: 4
+    version: 3.6.2
+packages_path: ./packages
+output: chains/crest_lcdm_alens_free_PR4_ACT_SPT
+version: 3.6.2

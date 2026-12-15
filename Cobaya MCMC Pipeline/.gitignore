@@ -1,0 +1,8 @@
+venv/
+packages/
+__pycache__/
+*.pyc
+*.log
+*.locked
+.DS_Store
+Thumbs.db

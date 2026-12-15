@@ -25,7 +25,7 @@ def generate_riccati_emergence_plot(
     )
 
     # --- Top Panel: Bogoliubov Excitation Trajectory ---
-    scale = 1e4
+    scale = 1e5
     ax1.plot(
         eta_h_arr,
         beta_arr * scale,
@@ -49,11 +49,10 @@ def generate_riccati_emergence_plot(
         label=r"UV Horizon Threshold ($\eta H_* = -1.0$)",
     )
 
-    # Callout Annotations
     ax1.annotate(
         "UV Emergence\nHigh-Frequency Oscillations",
-        xy=(-1.05, 1.55),
-        xytext=(-1.18, 2.55),
+        xy=(-1.05, 6.5),
+        xytext=(-1.18, 9.5),
         fontsize=9.5,
         fontweight="bold",
         bbox=dict(
@@ -64,7 +63,7 @@ def generate_riccati_emergence_plot(
     ax1.annotate(
         "Adiabatic Settling Window",
         xy=(-0.35, analytic_beta * scale),
-        xytext=(-0.55, 0.85),
+        xytext=(-0.55, 2.2),
         fontsize=9.5,
         fontweight="bold",
         bbox=dict(
@@ -73,9 +72,9 @@ def generate_riccati_emergence_plot(
         arrowprops=dict(arrowstyle="->", color="black", lw=1.2),
     )
 
-    ax1.set_ylim(-0.2, 3.25)
+    ax1.set_ylim(-0.5, 11.5)
     ax1.set_ylabel(
-        r"Excitation $|\beta_k(\eta)| \times 10^4$", fontsize=11.5, fontweight="bold"
+        r"Excitation $|\beta_k(\eta)| \times 10^5$", fontsize=11.5, fontweight="bold"
     )
     ax1.set_title(
         "Mukhanov-Sasaki Riccati-Bogoliubov Mode Emergence across UV Boundary",
@@ -121,26 +120,21 @@ def generate_riccati_emergence_plot(
 
 def run_crest_rk4_riccati_solver():
     print("=== CREST PRODUCTION RK4 RICCATI-BOGOLIUBOV SOLVER ===")
-    print("Resolving UV Regularizer Mode Emergence with Sub-Cycle Stepping...")
-
-    # Scaled Benchmark Parameters for Exact Numerical Resolution
     H_star = 1.0e-3
     M_cell = 1.0
     u_val = 0.50  # Normalized wavenumber u = k / k_c
 
-    # Boundary crossing at a_0 = 1.0; eta_0 = -1 / H_star
-    eta_in = -1.2 / H_star   # Prior to emergence threshold
-    eta_out = -0.2 / H_star  # Asymptotic post-emergence regime
-
-    # Explicit sub-cycle RK4 stepping (>= 30 steps per oscillation)
+    eta_in = -1.2 / H_star
+    eta_out = -0.2 / H_star
     N_steps = 50000
     d_eta = (eta_out - eta_in) / N_steps
 
     def dispersion(eta):
-        arg = -0.5 * H_star * u_val * eta
+        # arg = (k * l_0) / (2 * a(eta)) = -0.5 * pi * u_val * H_star * eta
+        arg = -0.5 * np.pi * H_star * u_val * eta
         arg = np.clip(arg, 0.01, np.pi / 2 - 0.01)
         omega = 2.0 * M_cell * np.sin(arg)
-        d_omega = -H_star * u_val * M_cell * np.cos(arg)
+        d_omega = -np.pi * H_star * u_val * M_cell * np.cos(arg)
         return omega, d_omega
 
     Y = np.array([1.0 + 0.0j, 0.0 + 0.0j, 0.0 + 0.0j], dtype=complex)
@@ -154,12 +148,10 @@ def run_crest_rk4_riccati_solver():
         d_theta = omega + 0.0j
         return np.array([d_alpha, d_beta, d_theta], dtype=complex)
 
-    # Pre-allocate trajectory arrays for plotting
     eta_hist = np.empty(N_steps)
     beta_hist = np.empty(N_steps)
     unitary_err_hist = np.empty(N_steps)
 
-    print(f"Executing RK4 across {N_steps} slices (Step size d_eta = {d_eta:.4f})...")
     eta = eta_in
     for step in range(N_steps):
         k1 = derivatives(eta, Y)
@@ -169,7 +161,6 @@ def run_crest_rk4_riccati_solver():
         Y += (d_eta / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
         eta += d_eta
 
-        # Record step diagnostics
         eta_hist[step] = eta * H_star
         beta_hist[step] = np.abs(Y[1])
         unitary_err_hist[step] = np.abs((np.abs(Y[0]) ** 2 - np.abs(Y[1]) ** 2) - 1.0)
@@ -179,7 +170,9 @@ def run_crest_rk4_riccati_solver():
     norm_check = np.abs(alpha_final)**2 - np.abs(beta_final)**2
     norm_error = np.abs(norm_check - 1.0)
 
-    sinc_u = np.sinc(u_val)
+    # Unnormalized sinc(u_k) = sin(u_k)/u_k at u_k = (pi/2) * u_val
+    u_k = 0.5 * np.pi * u_val
+    sinc_u = np.sin(u_k) / u_k
     analytic_beta = (H_star / M_cell) * np.abs(1.0 - sinc_u) / (2.0 * np.sqrt(sinc_u))
 
     print("\n================ RK4 CONVERGENCE REPORT ================")
@@ -190,7 +183,6 @@ def run_crest_rk4_riccati_solver():
     print(f"Unitary Violation Error     : {norm_error:.2e}")
     print("========================================================\n")
 
-    # Link Plot Generator
     generate_riccati_emergence_plot(
         eta_hist, beta_hist, unitary_err_hist, analytic_beta
     )

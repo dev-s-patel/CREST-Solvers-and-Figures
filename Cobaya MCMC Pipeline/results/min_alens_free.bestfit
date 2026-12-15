@@ -1,0 +1,83 @@
+ -log(Like) = 16352.125324395714
+  chi-sq    = 32704.25064879143
+
+    1  2.235846343e-02   ombh2                               \Omega_b h^2
+    2  1.191704921e-01   omch2                               \Omega_c h^2
+    3  6.761545357e+01   H0                                  H_0
+    4  6.220181505e-02   tau                                 \tau_{\mathrm{reio}}
+    5  2.056134153e-09   As                                  A_s
+    6  9.601605444e-01   ns                                  n_s
+    7  1.054573352e+00   Alens                               A_{\mathrm{lens}}
+    8  9.842708918e-01   A_act                               A\ act
+    9  7.128137566e-02   EE_Poisson_90x90                    EE\ Poisson\ 90x90
+   10  -3.185803711e-02  EE_Poisson_90x150                   EE\ Poisson\ 90x150
+   11  2.577217160e-04   EE_Poisson_90x220                   EE\ Poisson\ 90x220
+   12  2.851027378e-02   EE_Poisson_150x150                  EE\ Poisson\ 150x150
+   13  5.574346488e-02   EE_Poisson_150x220                  EE\ Poisson\ 150x220
+   14  2.635045620e-02   EE_Poisson_220x220                  EE\ Poisson\ 220x220
+   15  5.137066313e+01   TT_Poisson_90x90                    TT\ Poisson\ 90x90
+   16  2.244501745e+01   TT_Poisson_90x150                   TT\ Poisson\ 90x150
+   17  2.065278673e+01   TT_Poisson_90x220                   TT\ Poisson\ 90x220
+   18  1.530537891e+01   TT_Poisson_150x150                  TT\ Poisson\ 150x150
+   19  2.839849734e+01   TT_Poisson_150x220                  TT\ Poisson\ 150x220
+   20  7.598096454e+01   TT_Poisson_220x220                  TT\ Poisson\ 220x220
+   21  3.228490434e+00   TT_CIBClustering_Amp                TT\ CIBClustering\ Amp
+   22  2.251759433e+00   TT_CIBClustering_Beta               TT\ CIBClustering\ Beta
+   23  7.095978435e-02   EE_PolGalDust_Amp                   EE\ PolGalDust\ Amp
+   24  -2.404840496e+00  EE_PolGalDust_Alpha                 EE\ PolGalDust\ Alpha
+   25  1.524763208e+00   EE_PolGalDust_Beta                  EE\ PolGalDust\ Beta
+   26  1.697545415e-01   TE_PolGalDust_Amp                   TE\ PolGalDust\ Amp
+   27  -2.369736872e+00  TE_PolGalDust_Alpha                 TE\ PolGalDust\ Alpha
+   28  1.520926366e+00   TE_PolGalDust_Beta                  TE\ PolGalDust\ Beta
+   29  1.927361181e+00   TT_GalCirrus_Amp                    TT\ GalCirrus\ Amp
+   30  -2.484152639e+00  TT_GalCirrus_Alpha                  TT\ GalCirrus\ Alpha
+   31  1.502378288e+00   TT_GalCirrus_Beta                   TT\ GalCirrus\ Beta
+   32  3.278007113e+00   TT_tSZ_Amp                          TT\ tSZ\ Amp
+   33  3.778963128e+00   TT_kSZ_Amp                          TT\ kSZ\ Amp
+   34  8.133216426e-04   Kappa                               Kappa
+   35  2.241017622e-01   TT_tSZ_CIB_Corr_Amp                 TT\ tSZ\ CIB\ Corr\ Amp
+   36  9.775464741e-01   Tcal90                              Tcal90
+   37  9.758116947e-01   Tcal150                             Tcal150
+   38  9.703326395e-01   Tcal220                             Tcal220
+   39  9.852361524e-01   Ecal90                              Ecal90
+   40  9.866447906e-01   Ecal150                             Ecal150
+   41  1.008512425e+00   Ecal220                             Ecal220
+   42  1.002209414e+00   P_act                               P\ act
+   43  9.906989169e-01   A_planck                            y_\mathrm{cal}
+   44  1.009682127e+00   cal100A                             c_\mathrm{100A}
+   45  1.003178390e+00   cal100B                             c_\mathrm{100B}
+   47  1.009774328e+00   cal143B                             c_\mathrm{143B}
+   48  1.011392002e+00   cal217A                             c_\mathrm{217A}
+   49  9.968742162e-01   cal217B                             c_\mathrm{217B}
+   56  6.282576418e+01   Aradio                              A_\mathrm{radio}^\mathrm{PS}
+   58  5.886249861e+00   Adusty                              A_\mathrm{IR}^\mathrm{PS}
+   60  1.065804549e+00   AdustT                              A_\mathrm{dustT}
+   61  1.515549522e+00   beta_dustT                          \beta_\mathrm{dustT}
+   63  8.992505207e-01   Acib                                A_\mathrm{CIB}
+   64  1.889082910e+00   beta_cib                            \beta_\mathrm{CIB}
+   65  5.732107180e+00   Atsz                                A_\mathrm{tSZ}
+   66  3.325076033e-01   Aksz                                A_\mathrm{kSZ}
+   67  4.128960459e-01   xi                                  \xi_\mathrm{SZxCIB}
+   68  1.190396430e+00   AdustP                              A_\mathrm{dustP}
+   69  1.599043726e+00   beta_dustP                          \beta_\mathrm{dustP}
+   72  2.751870317e-01   k_c                                 k_c
+   73  -1.345723004e-01  xi_reg                              \xi_{\mathrm{reg}}
+
+   46  1.0               cal143A                             c_\mathrm{143A}
+   50  1.0               pe100A                              \eta_\mathrm{100A}
+   51  1.0               pe100B                              \eta_\mathrm{100B}
+   52  1.0               pe143A                              \eta_\mathrm{143A}
+   53  1.0               pe143B                              \eta_\mathrm{143B}
+   54  0.975             pe217A                              \eta_\mathrm{217A}
+   55  0.975             pe217B                              \eta_\mathrm{217B}
+   57  -0.8              beta_radio                          \beta_\mathrm{radio}^\mathrm{PS}
+   62  0.0               AsyncT                              A_\mathrm{syncT}
+   70  0.0               AsyncP                              A_\mathrm{syncP}
+
+   59  1.889082910e+00   beta_dusty                          \beta_\mathrm{IR}^\mathrm{PS}
+   71  2.355805700e+01   chi2__CMB                           \chi^2_\mathrm{CMB}
+   74  2.355805700e+01   chi2__planck_2018_lowl.TT           \chi^2_{\rm planck\ 2018\ lowl.TT}
+   75  3.238910063e+01   chi2__planck_2020_lollipop.lowlE    \chi^2_{\rm planck\ 2020\ lollipop.lowlE}
+   76  3.050622145e+04   chi2__planck_2020_hillipop.TTTEEE   \chi^2_{\rm planck\ 2020\ hillipop.TTTEEE}
+   77  1.537469330e+02   chi2__act_dr6                       \chi^2_{\rm act\ dr6}
+   78  1.945805298e+03   chi2__spt3g_2018                    \chi^2_{\rm spt3g\ 2018}
