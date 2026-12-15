@@ -29,38 +29,41 @@ This repository implements a smooth ultraviolet (UV) dispersion regularizer in t
 
 ```text
 CREST-Solvers-and-Figures/
-|-- README.md
 |-- Riccati-Bogoliubov Solver/
-|   |-- run_crest_rk4_riccati_solver.py       # Explicit RK4 Riccati-Bogoliubov solver (Fig. 1)
-|   |-- crest_riccati_emergence.{pdf,png}     # Mode emergence & symplectic unitarity check
+|   |-- run_crest_rk4_riccati_solver.py
+|   |-- crest_riccati_emergence.{pdf,png}
 |-- Simpson Integrator/
-|   |-- run_crest_simpson_integrator.py       # 2D S^2 Simpson & Pade [0/1] verifier (Fig. 2)
-|   |-- crest_brillouin_kernel.{pdf,png}      # 3D BZ vs. Pade & IR residual comparison
+|   |-- run_crest_simpson_integrator.py
+|   |-- crest_brillouin_kernel.{pdf,png}
 |-- CAMB Boltzmann Pipeline/
-|   |-- run_crest_camb_production.py          # Line-of-sight TT/EE damping deficit script (Fig. 6)
-|   |-- boltzmann_deficit_summary.txt         # Band-averaged deficits across l in [2000, 5000]
-|   |-- crest_camb_deficit.{pdf,png}          # Fractional TT/EE damping-tail suppression plot
+|   |-- run_crest_camb_production.py
+|   |-- boltzmann_deficit_summary.txt
+|   |-- crest_camb_deficit.{pdf,png}
 |-- Cobaya MCMC Pipeline/
     |-- theory/
-    |   |-- crest_lcdm_theory.py              # Unclipped Pade-Fresnel CAMB theory wrapper
+    |   |-- crest_lcdm_theory.py
     |-- tests/
-    |   |-- verify_crest_lcdm.py              # IR decoupling & numerical parity unit test
+    |   |-- verify_crest_lcdm.py
     |-- configs/
     |   |-- baseline_lcdm_PR4_ACT_SPT.yaml
     |   |-- crest_lcdm_locked_PR4_ACT_SPT.yaml
     |   |-- crest_lcdm_free_PR4_ACT_SPT.yaml
     |   |-- crest_lcdm_alens_free_PR4_ACT_SPT.yaml
-    |-- chains/                               # Converged post-burn-in chains (.1.txt, .2.txt, .covmat)
+    |-- chains/
+    |   |-- baseline_lcdm_PR4_ACT_SPT.{1.txt,2.txt,covmat}
+    |   |-- crest_lcdm_locked_PR4_ACT_SPT.{1.txt,2.txt,covmat}
+    |   |-- crest_lcdm_free_PR4_ACT_SPT.{1.txt,2.txt,covmat}
+    |   |-- crest_lcdm_alens_free_PR4_ACT_SPT.{1.txt,2.txt,covmat}
     |-- getdist/
-    |   |-- generate_getdist_stats.py         # Recomputes .margestats, .likestats, .covmat, .corr, .converge
+    |   |-- generate_getdist_stats.py
     |   |-- <run_prefix>.{margestats,likestats,covmat,corr,converge}
     |-- results/
-    |   |-- run_all_minimizers.py             # Nested pure-likelihood Py-BOBYQA minimizer
+    |   |-- run_all_minimizers.py
     |   |-- min_{baseline,locked,free,alens_free}.bestfit(.txt)
-    |   |-- crest_4model_mle_summary.txt      # Verified 4-model nested dchi2_MLE summary
-    |   |-- crest_4model_table.tex            # Publication LaTeX/REVTeX summary table
+    |   |-- crest_4model_mle_summary.txt
+    |   |-- crest_4model_table.tex
     |-- figures/
-        |-- make_crest_figures.py             # Generates Figs. 3, 4, and 5 from converged chains
+        |-- make_crest_figures.py
         |-- fig1_crest_degeneracy_triangle.{pdf,png}
         |-- fig2_eft_damping_bounds.{pdf,png}
         |-- fig3_lcdm_consistency_triangle.{pdf,png}
