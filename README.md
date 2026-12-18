@@ -1,7 +1,7 @@
-# Cosmological Regularized Effective Spectral Transfer: Verification Suite (v2.0)
+# Cosmological Regularized Effective Spectral Transfer: Verification Suite
 
 [![Zenodo Concept DOI](https://img.shields.io/badge/Zenodo%20Concept%20DOI-10.5281%2Fzenodo.23864785-0f4c81)](https://doi.org/10.5281/zenodo.23864785)
-[![Zenodo Software (v2.0)](https://img.shields.io/badge/Zenodo%20Software%20(v2.0)-10.5281%2Fzenodo.25240490-1b7837)](https://doi.org/10.5281/zenodo.25240490)
+[![Zenodo Software](https://img.shields.io/badge/Zenodo%20Software%20-10.5281%2Fzenodo.25240490-1b7837)](https://doi.org/10.5281/zenodo.25240490)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--1557--244X-a6ce39)](https://orcid.org/0009-0003-1557-244X)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776ab)](https://www.python.org/)
 
